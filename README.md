@@ -47,10 +47,13 @@ Signed luminance differences show what got brighter or darker. A ΔEITP map loca
 
 These screenshots show the development app using a synthetic scene created for this preview. The workspace and side-by-side comparison have HDR and SDR versions. The diagnostic maps are shown in SDR.
 
-## What’s next
+## Roadmap
 
-- Refine the viewer, scopes, and comparison interface.
-- Expand interval-based comparison and investigate tools for finding artifacts such as banding.
-- Prepare the source and distribution materials for a future open-source release.
+- **Inspect and pin multiple points.** Move the pointer over a picture for a live sample reading. Pin several locations to follow their values while you inspect a still or step through a video.
+- **Give scopes more room.** Enlarge the CIE chromaticity plot, keep the picture and timeline usable, and put detailed readouts within easy reach.
+- **Compare with the full inspection toolkit.** Bring linked scopes, regions, pixel readings, and diagnostic overlays into A/B. Add tools for paired work, including per-point deltas, difference distributions, and a timeline that takes you to the matched frames behind a finding.
+- **Find problems across a file.** Extend interval and background analysis for encode checks and investigate banding and temporal artifacts. Make findings easy to revisit and export.
+- **Understand HDR metadata and rendering.** Extend frame and scene metadata inspection and compare how selected tone-mapping and rendering choices affect the picture.
+- **Release the app as open source.** Polish the workflows and prepare the source, dependency notices, and distribution materials.
 
 This repository is the public preview. Source code and downloads will accompany a future release.
