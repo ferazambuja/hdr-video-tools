@@ -27,7 +27,7 @@ See where colors fall relative to Rec.709, P3-D65, and BT.2020. The chromaticity
 
 ### Compare two versions
 
-Reference A is on the left and candidate B is on the right. Link matching pixels to inspect the same location in both. Wipe and Blink make small changes easier to spot.
+Reference A is on the left and candidate B is on the right. The candidate shifts the beacon from cyan to amber and adjusts the moon highlight. Link matching pixels to inspect the same location in both. Wipe and Blink make small changes easier to spot.
 
 <picture>
   <source media="(dynamic-range: high)" srcset="media/04-side-by-side-hdr.avif">
@@ -39,7 +39,7 @@ Reference A is on the left and candidate B is on the right. Link matching pixels
 <details>
 <summary>See the difference map</summary>
 
-Signed luminance differences show what got brighter or darker. A ΔEITP map locates HDR color differences in compatible pairs.
+Signed luminance differences show what got brighter or darker. A ΔEITP map locates HDR color differences in compatible pairs. The map’s fixed legend shows where the display colors reach their upper limit.
 
 ![Separate ΔEITP color-difference map for the same Night Harbor reference and candidate](media/04-compare.png)
 
