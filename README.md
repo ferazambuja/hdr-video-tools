@@ -27,11 +27,25 @@ See where colors fall relative to Rec.709, P3-D65, and BT.2020. The chromaticity
 
 ### Compare two versions
 
-Link the viewports and switch between a reference and a candidate with wipe or blink. Signed luminance differences show what got brighter or darker. A ΔEITP map locates HDR color differences in compatible pairs.
+Reference A is on the left and candidate B is on the right. Link matching pixels to inspect the same location in both. Wipe and Blink make small changes easier to spot.
 
-![ΔEITP color-difference map for the Night Harbor reference and candidate stills](media/04-compare.png)
+<picture>
+  <source media="(dynamic-range: high)" srcset="media/04-side-by-side-hdr.avif">
+  <img src="media/04-side-by-side.png" alt="Night Harbor reference A and candidate B shown side by side in Compare Stills">
+</picture>
 
-These screenshots show the development app using a synthetic scene created for this preview. The lead image has HDR and SDR versions. The diagnostic maps are shown in SDR.
+[Open the HDR comparison](https://raw.githubusercontent.com/ferazambuja/hdr-video-tools-showcase/main/media/04-side-by-side-hdr.avif) on a compatible browser and display.
+
+<details>
+<summary>See the difference map</summary>
+
+Signed luminance differences show what got brighter or darker. A ΔEITP map locates HDR color differences in compatible pairs.
+
+![Separate ΔEITP color-difference map for the same Night Harbor reference and candidate](media/04-compare.png)
+
+</details>
+
+These screenshots show the development app using a synthetic scene created for this preview. The workspace and side-by-side comparison have HDR and SDR versions. The diagnostic maps are shown in SDR.
 
 ## What’s next
 
