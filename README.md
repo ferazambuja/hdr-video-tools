@@ -1,10 +1,18 @@
 # HDR Video Tools
 
-[HDR Video Tools product website](https://ferazambuja.github.io/hdr-video-tools/)
+HDR Video Tools is a macOS app for inspecting, measuring, and comparing HDR images and video. It gives colorists, QC teams, and imaging engineers a workspace to examine decoded signal values, check HDR metadata, and quantify differences between versions, from a single pixel to a full sequence.
 
-**HDR video and still analysis, A/B comparison, and signal inspection for macOS.**
+Apple silicon · macOS 26 or later
 
-Apple silicon · macOS 26 or later · Development preview · No download yet
+[Releases](#releases) · [Features](#picture-and-scopes) · [Gallery](#gallery) · [Product website](https://ferazambuja.github.io/hdr-video-tools/)
+
+![HDR Video Tools on macOS showing the Night Harbor video, a luminance waveform and histogram, and the completed measurement timeline.](media/01-workspace.png)
+
+HDR viewer, luminance waveform, histogram, and scan timeline. [Open the HDR workspace image](https://raw.githubusercontent.com/ferazambuja/hdr-video-tools-showcase/main/media/01-workspace-hdr.avif)
+
+## Releases
+
+The first public macOS build is in development. Downloads and release notes will appear in [GitHub Releases](https://github.com/ferazambuja/hdr-video-tools-showcase/releases).
 
 [Picture and scopes](#picture-and-scopes) · [Pixel and signal inspection](#pixel-and-signal-inspection) · [A/B comparison](#ab-comparison) · [Scan and report](#scan-and-report) · [Media and rendering](#media-and-rendering) · [Gallery](#gallery) · [Roadmap](#roadmap)
 
@@ -47,16 +55,9 @@ Mode availability depends on the source, playback state, and measurement coverag
 
 ## Gallery
 
-Synthetic Night Harbor in the macOS app. The workspace and A/B stills have HDR AVIF and SDR PNG versions.
+Synthetic Night Harbor in the macOS app.
 
 ### Viewer and scopes
-
-<picture>
-  <source media="(dynamic-range: high)" srcset="media/01-workspace-hdr.avif">
-  <img src="media/01-workspace.png" alt="HDR Source with a luminance waveform, histogram, and completed measurement timeline.">
-</picture>
-
-[Open the HDR workspace image](https://raw.githubusercontent.com/ferazambuja/hdr-video-tools-showcase/main/media/01-workspace-hdr.avif)
 
 <details>
 <summary>RGB Parade, All RGB histogram, False Color, and Chromaticity</summary>
