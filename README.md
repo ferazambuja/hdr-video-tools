@@ -1,6 +1,6 @@
 # HDR Video Tools
 
-HDR Video Tools is a macOS app for inspecting, measuring, and comparing HDR images and video. It gives colorists, QC teams, and imaging engineers a workspace to examine decoded signal values, check HDR metadata, and quantify differences between versions, from a single pixel to a full sequence.
+HDR Video Tools is a macOS app for inspecting, measuring, and comparing HDR images and video. It gives colorists, QC teams, and imaging engineers one place to read signal values, check HDR metadata, and measure differences between versions, from a single pixel to an entire sequence.
 
 Apple silicon · macOS 26 or later
 
@@ -8,50 +8,46 @@ Apple silicon · macOS 26 or later
 
 ![Night Harbor in HDR Video Tools with RGB Parade, an All RGB histogram, and the full-file scan timeline.](media/hdr-viewer.avif)
 
-**1,732 nits peak luminance Y** · **71 pixels above 1,000 nits** · **144 pictures scanned**
-
-Night Harbor at **00:03.500**. The viewer capture includes the matching HDR source picture. Peak and threshold readings describe the decoded signal.
+This decoded frame from the synthetic Night Harbor clip at **00:03.500** reaches **1,732 nits peak luminance (Y)**, with **71 pixels above 1,000 nits**. The full scan covers **144 frames**.
 
 ## Releases
 
-The first public macOS build is in development. Downloads and release notes will appear in [GitHub Releases](https://github.com/ferazambuja/hdr-video-tools/releases).
+I’m currently developing HDR Video Tools for macOS. Thanks for taking a look! When the first version is ready, you’ll find the download and release notes on [GitHub Releases](https://github.com/ferazambuja/hdr-video-tools/releases).
 
 ## Features
 
 ### Picture modes and scopes
 
 - **Viewer modes.** HDR Source, False Color, Gamut Classes, Zebra, Histogram Band Mask, and Red, Green, or Blue Channel Solo.
-- **Waveforms.** Luminance Y and maxRGB, RGB Parade, RGB Overlay, and near-black zoom. Exposure and mastering guides on supported scopes.
-- **Histograms.** Y, maxRGB, All RGB, and individual channels. Auto or locked count scale, numeric band selection, and band masks.
-- **Scope units.** Nits, Y stops relative to 203-nit HDR reference white, PQ signal percent, and PQ-equivalent 10-bit full- or limited-range codes on supported scopes.
-- **Chromaticity.** CIE 1931 xy density with Rec.709, P3-D65, BT.2020, and applicable mastering-display outlines. Gamut class maps, pixel counts, and outside-gamut percentages.
+- **Waveforms.** View luminance Y or maxRGB, switch to RGB Parade or RGB Overlay, and zoom into near-black levels. Exposure and mastering guides are available on supported scopes.
+- **Histograms.** View Y, maxRGB, All RGB, or individual channels. Lock the count scale or select a band to highlight matching pixels in the image.
+- **Scope units.** Scales include nits, luminance stops relative to 203-nit HDR reference white, PQ signal percent, and full- or limited-range 10-bit PQ code equivalents.
+- **Chromaticity.** Explore CIE 1931 xy density with Rec.709, P3-D65, BT.2020, and mastering-display outlines when available. See where pixels fall on the gamut map and how many fall outside each gamut.
 
 ### Pixel and signal inspection
 
-- **Source probes.** Hover readings, pinned pixels, original code values where available, a pixel grid, and editable active areas.
-- **Spatial measurements.** Row, column, and segment profiles, linked cursors, brightest-pixel navigation, and connected Bright Regions.
-- **Paused P010.** Y′CbCr Native Code Parade with nominal and out-of-range counts, vectorscope with 75% and 100% references, and separate reconstructed RGB excursion measurements.
+- **Pixel probes.** Hover over or pin a pixel to read its values, including the original codes when available. Use a pixel grid or select the area you want to measure.
+- **Line profiles and bright areas.** Measure a row, column, or line segment with linked cursors. Jump to the brightest pixel or find connected Bright Regions.
+- **Paused P010.** Use Native Code Parade to view Y′, Cb, and Cr with nominal and out-of-range counts. Check the vectorscope against 75% and 100% guides and inspect excursions in reconstructed RGB.
 
 ### A/B comparison
 
-- **Inputs.** Compatible stills, matched paused video frames, and qualified reference sequences.
-- **Modes.** Side by Side, Wipe, Blink, and Map. Linked pixel positions, pins, active areas, line profiles, scopes, and supported diagnostic views.
-- **Difference analysis.** Signed luminance differences and ΔEITP, difference distributions, ranked regions, and largest-difference navigation.
-- **Video ranges.** Matched picture navigation, A/B time rulers, selected-range scoring, and saved Range Findings with exact-pair reopening.
+- **Inputs.** Compare compatible stills, matched paused video frames, or supported reference sequences.
+- **Modes.** Switch between Side by Side, Wipe, Blink, and Map. Link pixel positions, pins, selected areas, line profiles, scopes, and compatible diagnostic views across A and B.
+- **Difference analysis.** Measure signed luminance differences and ΔEITP. See how differences are distributed, rank regions, and jump to the largest difference.
+- **Video ranges.** Use the A/B time rulers to browse matched frames and measure differences over an interval. Open the matching frames from a saved Range Findings report.
 
 ### Scan and report
 
-- **Scan scope.** Full-file or selected-interval scans, peak and mean timelines, threshold and gamut counts, and measured-picture coverage.
-- **Findings.** Picture and duration-event results, timeline markers, and exact-picture restoration where coverage supports it. Pixel traces and decoded-picture repeat checks on verified sources.
-- **Save and export.** Reopenable indexed Findings, checkpoint recovery, JSON measurements, CSV tables, Findings PDFs, RGB16 PQ frame PNGs, and SDR diagnostic PNGs.
+- **Scan a file or interval.** Plot peak and mean values over time, count pixels above a threshold or outside a gamut, and see which frames were measured.
+- **Findings.** Find individual frames and sustained events, mark them on the timeline, and return to measured frames. Trace a pixel over time or check for repeated decoded frames in supported videos.
+- **Save and export.** Save and reopen findings or resume an interrupted scan. Export JSON measurements, CSV tables, PDF reports, 16-bit RGB PQ frame PNGs, and SDR diagnostic PNGs.
 
 ### Media and rendering
 
-- **Supported media.** Selected HDR MP4, MOV, and MKV streams, and supported HDR PNG, HEIC, and AVIF stills.
-- **Media Information.** Searchable container and stream fields, HDR10 declarations, and available HDR10+ and Dolby Vision frame metadata on supported sources.
-- **Paused Tone Mapping.** Linked source and result previews, pixel probes, line profiles, scopes, and sampled neutral response.
-
-Mode availability depends on the source, playback state, and measurement coverage. Pixel measurements describe the decoded signal.
+- **Media formats.** Open HDR video in MP4, MOV, or MKV and HDR stills in PNG, HEIC, or AVIF, depending on the encoding.
+- **Media Information.** Search container and stream metadata, including HDR10 declarations and HDR10+ or Dolby Vision frame metadata when available.
+- **Paused Tone Mapping.** Compare the original and tone-mapped previews with linked probes, line profiles, and scopes. See how neutral tones map across luminance levels.
 
 <a name="follow-a-highlight-in-night-harbor"></a>
 <a name="gallery"></a>
@@ -60,19 +56,14 @@ Mode availability depends on the source, playback state, and measurement coverag
 
 ### Picture modes and scopes
 
-![Four cropped app panels show False Color with its nit scale, Gamut Classes with its legend, RGB Parade with an All RGB histogram, and CIE 1931 xy density.](media/hdr-scope-panels.avif)
+![False Color with a luminance scale, Gamut Classes with a legend, RGB Parade with an All RGB histogram, and a CIE 1931 xy plot.](media/hdr-scope-panels.avif)
 
 ### A/B comparison, native code values, and Findings
 
-![Two HDR reference and candidate stills above the app’s Delta E ITP difference map, the selected threshold result in Scan Findings, and the 10-bit P010 Y′, Cb, and Cr Code Parade.](media/hdr-comparison-panels.avif)
-
-The synthetic Night Harbor images illustrate the same features with and without overlays. Diagnostic plots and palette keys use reference white within the HDR images.
+![HDR reference and candidate stills above a ΔEITP difference map, a threshold result in Scan Findings, and the 10-bit P010 Native Code Parade.](media/hdr-comparison-panels.avif)
 
 ## Roadmap
 
-- Broader playback and display qualification across formats, hardware, and longer inputs.
-- Offline file-level checks for banding and other temporal artifacts.
-- Broader dynamic HDR metadata and rendering support.
-- Public source release, dependency notices, installable builds, and a getting-started guide.
+I’m working on playback across more formats and displays, tools for spotting banding and other artifacts across a clip, and more ways to inspect dynamic HDR metadata.
 
 Developed by **Fernando Voltolini de Azambuja**.
