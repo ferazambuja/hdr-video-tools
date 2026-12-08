@@ -14,7 +14,7 @@ Night Harbor at **00:03.500**. The viewer capture includes the matching HDR sour
 
 ## Releases
 
-The first public macOS build is in development. Downloads and release notes will appear in [GitHub Releases](https://github.com/ferazambuja/hdr-video-tools-showcase/releases).
+The first public macOS build is in development. Downloads and release notes will appear in [GitHub Releases](https://github.com/ferazambuja/hdr-video-tools/releases).
 
 ## Features
 
