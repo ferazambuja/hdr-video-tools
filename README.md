@@ -1,84 +1,104 @@
 # HDR Video Tools
 
-**Inspect HDR video and still images on macOS.**
+**HDR video and still analysis, A/B comparison, and signal inspection for macOS.**
 
-Where does a grade push the highlights? Which parts of a frame exceed the target gamut? What changed between a reference and a new version? HDR Video Tools gives colorists, finishing artists, and imaging engineers a way to find the relevant frame, measure the affected pixels, and share the result.
+Apple silicon · macOS 26 or later · Development preview · No download yet
 
-**Apple silicon · macOS 26 or later · Development preview · No download yet**
+[Picture and scopes](#picture-and-scopes) · [Pixel and signal inspection](#pixel-and-signal-inspection) · [A/B comparison](#ab-comparison) · [Scan and report](#scan-and-report) · [Media and rendering](#media-and-rendering) · [Gallery](#gallery) · [Roadmap](#roadmap)
 
-[Current tools](#what-you-can-inspect) · [Night Harbor walkthrough](#follow-a-highlight-in-night-harbor) · [Roadmap](#roadmap)
+## Picture and scopes
+
+- **Viewer modes.** HDR Source, False Color, Gamut Classes, Zebra, Histogram Band Mask, and Red, Green, or Blue Channel Solo.
+- **Waveforms.** Luminance Y and maxRGB, RGB Parade, RGB Overlay, and near-black zoom. Exposure and mastering guides on supported scopes.
+- **Histograms.** Y, maxRGB, All RGB, and individual channels. Auto or locked count scale, numeric band selection, and band masks.
+- **Scope units.** Nits, Y stops relative to 203-nit HDR reference white, PQ signal percent, and PQ-equivalent 10-bit full- or limited-range codes on supported scopes.
+- **Chromaticity.** CIE 1931 xy density with Rec.709, P3-D65, BT.2020, and applicable mastering-display outlines. Gamut class maps, pixel counts, and outside-gamut percentages.
+
+## Pixel and signal inspection
+
+- **Source probes.** Hover readings, pinned pixels, original code values where available, a pixel grid, and editable active areas.
+- **Spatial measurements.** Row, column, and segment profiles, linked cursors, brightest-pixel navigation, and connected Bright Regions.
+- **Paused P010.** Y′CbCr Native Code Parade with nominal and out-of-range counts, vectorscope with 75% and 100% references, and separate reconstructed RGB excursion measurements.
+
+## A/B comparison
+
+- **Inputs.** Compatible stills, matched paused video frames, and qualified reference sequences.
+- **Modes.** Side by Side, Wipe, Blink, and Map. Linked pixel positions, pins, active areas, line profiles, scopes, and supported diagnostic views.
+- **Difference analysis.** Signed luminance differences and ΔEITP, difference distributions, ranked regions, and largest-difference navigation.
+- **Video ranges.** Matched picture navigation, A/B time rulers, selected-range scoring, and saved Range Findings with exact-pair reopening.
+
+## Scan and report
+
+- **Scan scope.** Full-file or selected-interval scans, peak and mean timelines, threshold and gamut counts, and measured-picture coverage.
+- **Findings.** Picture and duration-event results, timeline markers, and exact-picture restoration where coverage supports it. Pixel traces and decoded-picture repeat checks on verified sources.
+- **Save and export.** Reopenable indexed Findings, checkpoint recovery, JSON measurements, CSV tables, Findings PDFs, RGB16 PQ frame PNGs, and SDR diagnostic PNGs.
+
+## Media and rendering
+
+- **Supported media.** Selected HDR MP4, MOV, and MKV streams, and supported HDR PNG, HEIC, and AVIF stills.
+- **Media Information.** Searchable container and stream fields, HDR10 declarations, and available HDR10+ and Dolby Vision frame metadata on supported sources.
+- **Paused Tone Mapping.** Linked source and result previews, pixel probes, line profiles, scopes, and sampled neutral response.
+
+Mode availability depends on the source, playback state, and measurement coverage. Pixel measurements describe the decoded signal.
+
+<a name="follow-a-highlight-in-night-harbor"></a>
+
+## Gallery
+
+Synthetic Night Harbor in the macOS app. The workspace and A/B stills have HDR AVIF and SDR PNG versions.
+
+### Viewer and scopes
 
 <picture>
   <source media="(dynamic-range: high)" srcset="media/01-workspace-hdr.avif">
-  <img src="media/01-workspace.png" alt="Night Harbor paused at 3.5 seconds in HDR Video Tools, with a luminance waveform, histogram, and measured timeline.">
+  <img src="media/01-workspace.png" alt="HDR Source with a luminance waveform, histogram, and completed measurement timeline.">
 </picture>
 
-[Open the HDR workspace image](https://raw.githubusercontent.com/ferazambuja/hdr-video-tools-showcase/main/media/01-workspace-hdr.avif) on a compatible browser and display.
-
-## What you can inspect
-
-| Tool | What it helps you decide |
-| --- | --- |
-| **Luminance and color** | Read the luminance waveform and histogram. Use false color or zebra to locate highlights. Check Rec.709, P3-D65, and BT.2020 boundaries in an enlarged chromaticity plot and see where each gamut class appears in the picture. |
-| **Pixels and regions** | Sample or pin source pixels to revisit their readings as you step through a video. Restrict measurements to an active area or use line profiles to inspect a highlight edge or gradient. |
-| **A/B comparison** | Compare compatible stills or matched video frames. Link pixel readings and an area across A and B. Use Side by Side, Wipe, Blink, or a difference map, then inspect the distribution or spatial extent of a change. |
-| **File and interval scans** | Measure a whole file or a selected interval. Review the timeline and Scan Findings, return to specific measured frames when coverage supports it, and save indexed findings, CSV, or a PDF for review. |
-| **Metadata and rendering** | Inspect HDR declarations and available frame metadata on supported sources. Compare selected tone-mapping settings on a paused picture. |
-
-Pixel measurements describe the decoded file. The brightness you see also depends on the display and viewing setup.
-
-## Follow a highlight in Night Harbor
-
-A grade changes a beacon and its reflection. The six-second synthetic **Night Harbor** scene shows how to locate the flare, see what drives the measurement, and compare versions.
-
-### 1. Find the frame
-
-Generate a full-file scan. The timeline follows peak and mean luminance across all 144 pictures. In **Scan Findings → Pictures**, the 1,000-nit luminance rule finds 13 matching pictures. The brightest peak is **1,732 nits at 3.500 s**. Select that row and use **Restore Measured Picture** to return to it.
-
-![Scan Findings highlights the 3.500-second picture. The row shows a 1,732-nit peak and 71 pixels above the 1,000-nit threshold.](media/05-scan-findings.png)
-
-### 2. Locate the highlight
-
-At 3.500 s, **71 of 921,600 pixels** exceed the threshold. False color shows the small beacon core and its surrounding glow. Use Gamut Classes and Chromaticity to see where saturated colors fall.
+[Open the HDR workspace image](https://raw.githubusercontent.com/ferazambuja/hdr-video-tools-showcase/main/media/01-workspace-hdr.avif)
 
 <details>
-<summary>See the luminance and gamut views</summary>
+<summary>RGB Parade, All RGB histogram, False Color, and Chromaticity</summary>
 
-![False-color view of the beacon flare with a luminance legend, waveform, and histogram.](media/02-luminance.png)
+![HDR Source with a projected RGB Parade and an All RGB histogram.](media/06-rgb-scopes.png)
 
-Earlier gamut capture showing color categories in the picture beside the CIE 1931 xy plot.
+![Gamut Classes with a labeled category key and the expanded CIE 1931 xy density plot.](media/03-gamut.png)
 
-![Diagnostic colors mark gamut classes in Night Harbor. Reference gamut boundaries appear in the chromaticity plot.](media/03-gamut.png)
+![False Color with the luminance palette, waveform, and histogram.](media/02-luminance.png)
 
 </details>
 
-### 3. Compare the versions
+### Signal inspection and Findings
 
-Open the synthetic reference and candidate as stills and link matching pixels. The cyan beacon and reflection in A turn amber in B, and the moon highlight changes. Use the difference map to see where the versions diverge.
+<details>
+<summary>Native Y′CbCr Code Parade and above-threshold picture results</summary>
+
+![Measured P010 Code Parade with separate Y′, Cb, and Cr plots and counts for nominal, footroom, headroom, and reserved codes.](media/07-native-code-parade.png)
+
+![Scan Findings with the selected 3.500-second picture showing a 1,732-nit luminance peak and 71 pixels above 1,000 nits.](media/05-scan-findings.png)
+
+</details>
+
+### A/B comparison
 
 <picture>
   <source media="(dynamic-range: high)" srcset="media/04-side-by-side-hdr.avif">
-  <img src="media/04-side-by-side.png" alt="Night Harbor reference A has a cyan beacon and reflection. Candidate B has an amber beacon and reflection. Both appear in the Compare Stills window.">
+  <img src="media/04-side-by-side.png" alt="Compare Stills with linked reference A and candidate B side by side. The cyan beacon in A is amber in B.">
 </picture>
 
-[Open the HDR comparison image](https://raw.githubusercontent.com/ferazambuja/hdr-video-tools-showcase/main/media/04-side-by-side-hdr.avif) on a compatible browser and display.
+[Open the HDR comparison image](https://raw.githubusercontent.com/ferazambuja/hdr-video-tools-showcase/main/media/04-side-by-side-hdr.avif)
 
 <details>
-<summary>See the difference map</summary>
+<summary>ΔEITP difference map</summary>
 
-Signed luminance differences show what got brighter or darker. A ΔEITP map locates HDR color differences in compatible pairs. The example below uses a fixed display scale. The summary reports measured differences beyond the legend’s upper limit.
-
-![Delta E ITP map for the same Night Harbor pair, with the strongest color changes around the beacon, reflection, and moon.](media/04-compare.png)
+![Delta E ITP map of the same pair highlighting differences around the beacon, reflection, and moon.](media/04-compare.png)
 
 </details>
 
-Night Harbor is synthetic. The workspace and comparison images have HDR AVIF and SDR PNG versions. The diagnostic views and Scan Findings image are in SDR.
-
 ## Roadmap
 
-- **Playback and display qualification.** Extend timing and HDR presentation checks to more formats, displays, and longer clips.
-- **File-level quality checks.** Explore offline checks for banding and temporal artifacts, with evidence that lets a reviewer return to the affected pictures.
-- **HDR interpretation and rendering.** Broaden frame and scene metadata support and qualify more rendering comparisons.
-- **Public release.** Prepare the source, dependency notices, installable builds, and a getting-started guide.
+- Broader playback and display qualification across formats, hardware, and longer inputs.
+- Offline file-level checks for banding and other temporal artifacts.
+- Broader dynamic HDR metadata and rendering support.
+- Public source release, dependency notices, installable builds, and a getting-started guide.
 
 Developed by **Fernando Voltolini de Azambuja**.
