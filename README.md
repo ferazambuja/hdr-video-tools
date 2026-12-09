@@ -4,7 +4,7 @@ HDR Video Tools is a macOS app for inspecting, measuring, and comparing HDR stil
 
 In development · Apple silicon · macOS 26 or later
 
-[Releases](#releases) · [Features](#features) · [App views](#app-views)
+[Releases](#releases) · [Features](#features) · [Roadmap](#image-quality-roadmap) · [App views](#app-views)
 
 [![Night Harbor in HDR Video Tools with RGB Parade, an All RGB histogram, and the full-file scan timeline.](media/hdr-viewer-preview.avif)](media/hdr-viewer.avif "Open the lossless viewer image")
 
@@ -49,6 +49,24 @@ I’m currently developing HDR Video Tools for macOS. Thanks for taking a look! 
 - **Media Information.** Search container and stream metadata, including HDR10 declarations, and inspect a paused frame’s HDR10+ or Dolby Vision metadata where available. For Dolby Vision Profile 7 and 8.1 files, picture measurements use the HDR10 base layer.
 - **Paused Tone Mapping.** Compare the original and tone-mapped previews with linked probes, line profiles, and scopes. See how neutral tones map across luminance levels.
 
+<a name="roadmap"></a>
+
+## Image quality roadmap
+
+### Up next
+
+- **Clearer scope readouts.** See which channels overlap in the RGB histogram. In the paused Native Code Parade, distinguish an unmeasured frame from one with no out-of-range samples and read stored 10-bit Y′CbCr codes separately from projected luminance.
+- **Easier navigation from findings.** See at a glance which action previews a selected picture, marks it on the timeline, or restores the exact frame in the viewer.
+
+### Planned
+
+- **HDR metadata and picture measurements.** Extend the Dolby Vision and HDR10+ scan histories with checks against decoded picture values when the metadata uses the same measurement method and covers the same area and time span.
+
+### In exploration
+
+- **Banding in HDR gradients.** I’m testing whether a banding cue can reliably point to affected regions in still images and paused frames. Early tests sometimes highlighted dither or picture detail.
+- **HDR render comparisons.** I’m using matched reference renders to study how selected HDR10+ and Dolby Vision settings affect highlight luminance and color.
+
 <a name="follow-a-highlight-in-night-harbor"></a>
 <a name="gallery"></a>
 
@@ -61,9 +79,5 @@ I’m currently developing HDR Video Tools for macOS. Thanks for taking a look! 
 ### A/B comparison, native code values, and Findings
 
 [![HDR reference and candidate stills above a Delta E ITP difference map, a threshold result in Scan Findings, and the 10-bit P010 Native Code Parade.](media/hdr-comparison-panels-preview.avif)](media/hdr-comparison-panels.avif "Open the lossless comparison images")
-
-## Roadmap
-
-I’m working on playback across more formats and displays, tools for spotting banding and other artifacts across a clip, and more ways to inspect dynamic HDR metadata.
 
 Developed by **Fernando Voltolini de Azambuja**.
