@@ -1,6 +1,6 @@
 # HDR Video Tools
 
-HDR Video Tools is a macOS app for inspecting, measuring, and comparing HDR images and video. It gives colorists, QC teams, and imaging engineers one place to read signal values, check HDR metadata, and measure differences between versions, from a single pixel to an entire sequence.
+HDR Video Tools is a macOS app for inspecting, measuring, and comparing HDR still images and video. It gives colorists, QC teams, and imaging engineers one place to read signal values, check HDR metadata, and measure differences between versions, from a single pixel to an entire sequence.
 
 In development · Apple silicon · macOS 26 or later
 
