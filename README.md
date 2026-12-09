@@ -21,7 +21,7 @@ I’m currently developing HDR Video Tools for macOS. Thanks for taking a look! 
 - **Viewer modes.** HDR Source, False Color, Gamut Classes, and Zebra. Pause to use Histogram Band Mask or choose Red, Green, or Blue Channel Solo.
 - **Waveforms.** View luminance Y or maxRGB, switch to RGB Parade or RGB Overlay, and zoom into near-black levels. Use exposure guides and pause to see declared mastering guides.
 - **Histograms.** View Y or maxRGB during playback. Pause for All RGB, individual channels, or a Y or maxRGB band selection. Lock the count scale to compare frames.
-- **Scope units.** Read values in nits. For PQ sources, Y scopes also offer stops relative to 203-nit HDR reference white. RGB and maxRGB scopes offer PQ signal percent and full- or limited-range 10-bit PQ code equivalents.
+- **Scope units.** Read values in nits. For PQ sources, Y scopes also offer stops relative to 203-nit HDR reference white, and RGB and maxRGB scopes offer PQ signal percent and full- or limited-range 10-bit PQ code equivalents.
 - **Chromaticity.** Explore CIE 1931 xy density with Rec.709, P3-D65, and BT.2020 outlines. For pixels above your luminance threshold, see how many fall outside Rec.709 or P3-D65. Pause to see the declared mastering-display outline when available.
 
 ### Pixel and signal inspection
